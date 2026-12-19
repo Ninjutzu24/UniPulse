@@ -1,0 +1,46 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "unipulse-local",
+  "main": "server/index.mjs",
+  "compatibility_date": "2026-10-30",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": [
+      "/",
+      "/api/unipulse/*",
+      "/unipulse",
+      "/unipulse/",
+      "/unipulse/index.html",
+      "/unipulse/admin",
+      "/unipulse/admin/",
+      "/unipulse/admin/index.html"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "UNIPULSE_HUB",
+        "class_name": "UniPulseHub"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "unipulse-v1",
+      "new_sqlite_classes": [
+        "UniPulseHub"
+      ]
+    }
+  ],
+  "d1_databases": [
+    {
+      "database_name": "unipulse-local",
+      "binding": "DB",
+      "database_id": "00000000-0000-0000-0000-000000000001"
+    }
+  ]
+}
